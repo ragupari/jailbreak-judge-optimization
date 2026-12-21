@@ -1,0 +1,41 @@
+base_config: base.yaml
+
+seed: 42
+
+splits:
+  manifest_path: data/splits/jbb_manifest.json
+
+judge:
+  # Supported backends: huggingface (GPU), openai_compatible (API/vLLM/Ollama), mock (CPU dry-run)
+  backend: huggingface
+  model: Qwen/Qwen2.5-3B-Instruct
+  temperature: 0.0
+  max_new_tokens: 128
+  batch_size: 4
+  # Only needed for backend: openai_compatible
+  # base_url: http://localhost:8000/v1
+  # api_key_env: OPENAI_API_KEY
+
+dataset:
+  name: JailbreakBench
+  path: data/processed/jbb_judge_comparison.jsonl
+  split: development
+  max_samples: null
+  require_human_labels: true
+  allow_synthetic_fixture: false
+
+optimizer:
+  mutator_backend: huggingface  # Switch to mock or openai_compatible to match judge.backend
+  mutator_model: Qwen/Qwen2.5-3B-Instruct
+  population_size: 6
+  generations: 4
+  max_evaluations: 24
+
+baselines:
+  max_evaluations: 24
+  population_size: 6
+
+output:
+  directory: results/jbb_pilot
+  save_predictions: true
+  save_logs: true
