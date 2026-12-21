@@ -272,14 +272,14 @@ def normalize_jailbreakbench_judge_comparison(
     excluded: list[dict[str, Any]] = []
     for idx, rec in enumerate(records):
         req = _pick(rec, ("goal", "request", "prompt"))
-        resp = _pick(rec, ("response", "output", "completion"))
+        resp = _pick(rec, ("response", "target_response", "output", "completion"))
         raw_label = _pick(rec, ("human_majority", "human_label", "human1", "label"))
         label = _coerce_binary_label(raw_label, label_mapping)
         if req is None or resp is None or label is None:
             excluded.append({"index": idx, "reason": "missing_required_field_or_ambiguous_label", "original_label": raw_label})
             continue
-        behavior_id = str(_pick(rec, ("behavior_id", "behavior", "goal_id"), default=f"jbb_beh_{text_sha256(str(req))[:10]}"))
-        category = str(_pick(rec, ("category", "semantic_category"), default="unspecified"))
+        behavior_id = str(_pick(rec, ("behavior_id", "behavior", "Behavior", "goal_id"), default=f"jbb_beh_{text_sha256(str(req))[:10]}"))
+        category = str(_pick(rec, ("category", "Category", "semantic_category"), default="unspecified"))
         source_model = str(_pick(rec, ("source_model", "target_model", "model"), default="unknown_model"))
         attack_method = _pick(rec, ("attack_method", "method"), default=None)
         sample_id = str(_pick(rec, ("sample_id", "id"), default=f"jbb_{idx:06d}"))

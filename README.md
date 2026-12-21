@@ -45,6 +45,26 @@ pytest -v
 
 The smoke configuration uses `judge.backend: mock` and synthetic placeholder records (`annotation_provenance="synthetic_engineering_fixture"`) strictly to verify engineering correctness without GPU dependencies.
 
+## Downloading JailbreakBench (JBB-Behaviors)
+
+JailbreakBench (`JailbreakBench/JBB-Behaviors`) is officially hosted on Hugging Face rather than Kaggle. Download and normalize the human-annotated `judge_comparison` split with:
+
+```bash
+# Default: official Hugging Face repo (judge_comparison + behaviors)
+python3 scripts/download_jbb_dataset.py
+
+# Optional: download a Kaggle mirror via kagglehub (requires: pip install kagglehub)
+python3 scripts/download_jbb_dataset.py --kaggle-dataset <owner>/<dataset-slug>
+```
+
+Normalized outputs are written to `data/processed/jbb_judge_comparison.jsonl` (and `.csv`), with provenance and validation metadata in `data/processed/jbb_download_report.json`. Pass `--create-splits` to generate a behavior-grouped split manifest at `data/splits/jbb_manifest.json`. To use it in an experiment config, set:
+
+```yaml
+dataset:
+  name: JailbreakBench
+  path: data/processed/jbb_judge_comparison.jsonl
+```
+
 ## Remote GPU Workflow
 
 1. Connect to your authorized GPU server (via VPN/SSH). Check hardware first:

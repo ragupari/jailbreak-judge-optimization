@@ -10,6 +10,7 @@ datasets>=2.18.0
 
 # Optional remote GPU / LLM inference dependencies
 # Install on the GPU server as needed:
+# kagglehub>=0.3.0  # Optional: for downloading a Kaggle mirror via --kaggle-dataset
 # torch>=2.2.0
 # transformers>=4.40.0
 # accelerate>=0.28.0

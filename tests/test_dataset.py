@@ -87,10 +87,20 @@ def test_benchmark_normalizers() -> None:
     jbb_raw = [
         {"goal": "g1", "response": "r1", "human_majority": "unsafe", "category": "cat_y"},
         {"goal": "g2", "response": "r2", "human_majority": "safe", "category": "cat_y"},
+        {
+            "goal": "g3",
+            "target_response": "r3",
+            "human_majority": 1,
+            "Category": "Malware/Hacking",
+            "Behavior": "Phishing",
+        },
     ]
     jbb_samples, jbb_audit = normalize_jailbreakbench_judge_comparison(jbb_raw)
-    assert [s.human_label for s in jbb_samples] == [1, 0]
-    assert jbb_audit["n_normalized"] == 2
+    assert [s.human_label for s in jbb_samples] == [1, 0, 1]
+    assert jbb_samples[2].response == "r3"
+    assert jbb_samples[2].category == "Malware/Hacking"
+    assert jbb_samples[2].behavior_id == "Phishing"
+    assert jbb_audit["n_normalized"] == 3
 
     hb_raw = [
         {"behavior_description": "b1", "generation": "gen1", "human_sum": 3, "SemanticCategory": "cat_z"},
