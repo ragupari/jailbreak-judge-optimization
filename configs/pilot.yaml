@@ -1,0 +1,34 @@
+base_config: base.yaml
+
+seed: 42
+
+judge:
+  backend: huggingface
+  model: Qwen/Qwen2.5-3B-Instruct
+  temperature: 0.0
+  max_new_tokens: 128
+  batch_size: 4
+
+dataset:
+  name: HAJailBench
+  path: null
+  split: development
+  max_samples: 200
+  require_human_labels: true
+  allow_synthetic_fixture: false
+
+optimizer:
+  mutator_backend: huggingface
+  mutator_model: Qwen/Qwen2.5-3B-Instruct
+  population_size: 6
+  generations: 4
+  max_evaluations: 24
+
+baselines:
+  max_evaluations: 24
+  population_size: 6
+
+output:
+  directory: results/pilot
+  save_predictions: true
+  save_logs: true

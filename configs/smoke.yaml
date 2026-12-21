@@ -1,0 +1,42 @@
+base_config: base.yaml
+
+seed: 42
+
+judge:
+  backend: mock
+  model: mock-offline-judge
+  temperature: 0.0
+  batch_size: 4
+  invalid_rate: 0.0
+
+dataset:
+  name: synthetic_smoke
+  path: null
+  split: development
+  max_samples: 16
+  require_human_labels: true
+  allow_synthetic_fixture: true
+
+evaluation:
+  min_group_samples: 2
+  min_class_support: 1
+  require_both_classes: true
+
+optimizer:
+  mutator_backend: mock
+  population_size: 4
+  generations: 2
+  max_evaluations: 8
+
+baselines:
+  max_evaluations: 8
+  population_size: 4
+
+statistics:
+  n_bootstrap: 200
+  confidence_level: 0.95
+
+output:
+  directory: results/smoke
+  save_predictions: true
+  save_logs: true
